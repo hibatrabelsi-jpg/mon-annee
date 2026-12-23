@@ -8,7 +8,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__inv=e});
 const propre=s=>(String(s||'').match(/(?:[#?&]c=|^\s*)([\w-]{22})(?![\w-])/)||[])[1]||'';
 const lit=()=>{const u=propre(location.hash)||propre(location.search);if(u)return u;try{const l=localStorage[K];if(l)return l}catch(e){}return(document.cookie.match(/amel27cle=([\w-]{22})/)||[])[1]||''};
 const demande=t=>{$('t').textContent=t;$('f').hidden=false};
-const ouvre=async c=>{let r;try{r=await fetch('app.bin?v=2ed560f141');if(!r.ok)throw 0;r=await r.arrayBuffer()}catch(e){$('t').textContent="Ton planner n'a pas pu se charger. Vérifie ta connexion internet, puis rouvre-le.";return}
+const ouvre=async c=>{let r;try{r=await fetch('app.bin?v=ddcc6a4cb1');if(!r.ok)throw 0;r=await r.arrayBuffer()}catch(e){$('t').textContent="Ton planner n'a pas pu se charger. Vérifie ta connexion internet, puis rouvre-le.";return}
  let h;try{const k=await crypto.subtle.importKey('raw',Uint8Array.from(atob(c.replace(/-/g,'+').replace(/_/g,'/')+'=='),x=>x.charCodeAt(0)),'AES-GCM',false,['decrypt']),d=await crypto.subtle.decrypt({name:'AES-GCM',iv:r.slice(0,12)},k,r.slice(12));h=await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}catch(e){try{delete localStorage[K]}catch(x){}return demande("Ce lien ne marche pas. Colle ici le lien complet de ton planner.")}
  try{localStorage[K]=c}catch(e){}document.cookie='amel27cle='+c+';max-age=34560000;path='+location.pathname+';secure;samesite=strict';
  history.replaceState(null,'',location.pathname+'?c='+c);document.open();document.write(h);document.close()};
