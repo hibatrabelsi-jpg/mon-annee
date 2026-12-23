@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Mon année 2027</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#060b20"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mon année"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png">
+<style>html{background:#060b20;color:#f3f7ff;font:17px/1.5 system-ui,sans-serif}body{margin:0;min-height:100vh;display:grid;place-items:center;text-align:center}main{padding:24px;max-width:340px}img{width:84px;border-radius:20px}form[hidden]{display:none}input,button{font:inherit;width:100%;box-sizing:border-box;min-height:48px;border-radius:24px;border:1px solid #e8c06a;padding:0 18px;margin-top:12px}input{background:#0a1536;color:inherit}button{background:#e8c06a;color:#0a1536;font-weight:600}</style></head>
+<body><main><img src="icone-192.png" alt=""><p id="t" role="status">Ton planner s'ouvre…</p><form id="f" hidden><input id="c" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Lien ou code"><button>Ouvrir mon planner</button></form></main>
+<script>{
+const $=i=>document.getElementById(i),IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),K='amel27-cle';
+if(!IOS){const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.append(l)}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__inv=e});
+const propre=s=>(String(s||'').match(/(?:[#?&]c=|^\s*)([\w-]{22})(?![\w-])/)||[])[1]||'';
+const lit=()=>{const u=propre(location.hash)||propre(location.search);if(u)return u;try{const l=localStorage[K];if(l)return l}catch(e){}return(document.cookie.match(/amel27cle=([\w-]{22})/)||[])[1]||''};
+const demande=t=>{$('t').textContent=t;$('f').hidden=false};
+const ouvre=async c=>{let r;try{r=await fetch('app.bin?v=2b75e5571b');if(!r.ok)throw 0;r=await r.arrayBuffer()}catch(e){$('t').textContent="Ton planner n'a pas pu se charger. Vérifie ta connexion internet, puis rouvre-le.";return}
+ let h;try{const k=await crypto.subtle.importKey('raw',Uint8Array.from(atob(c.replace(/-/g,'+').replace(/_/g,'/')+'=='),x=>x.charCodeAt(0)),'AES-GCM',false,['decrypt']),d=await crypto.subtle.decrypt({name:'AES-GCM',iv:r.slice(0,12)},k,r.slice(12));h=await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}catch(e){try{delete localStorage[K]}catch(x){}return demande("Ce lien ne marche pas. Colle ici le lien complet de ton planner.")}
+ try{localStorage[K]=c}catch(e){}document.cookie='amel27cle='+c+';max-age=34560000;path='+location.pathname+';secure;samesite=strict';
+ history.replaceState(null,'',location.pathname+'?c='+c);document.open();document.write(h);document.close()};
+$('f').onsubmit=e=>{e.preventDefault();const c=propre($('c').value);c?ouvre(c):demande("Colle ici le lien complet de ton planner.")};
+const c=lit();c?ouvre(c):demande("Ce planner est privé. Colle ici le lien reçu pour l'ouvrir.")}</script></body></html>
