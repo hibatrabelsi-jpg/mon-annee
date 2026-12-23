@@ -1,5 +1,5 @@
 // le planner marche sans internet après la première ouverture
-const V='mon-annee-ddcc6a4cb1',L=["./", "manifest.webmanifest", "icone-180.png", "icone-192.png", "icone-512.png", "app.bin?v=ddcc6a4cb1"];
+const V='mon-annee-d09ec195e6',L=["./", "manifest.webmanifest", "icone-180.png", "icone-192.png", "icone-512.png", "app.bin?v=d09ec195e6"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(L)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('mon-annee-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
